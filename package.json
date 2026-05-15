@@ -1,0 +1,21 @@
+{
+  "name": "enterprise-automation-pern",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-ready PERN stack enterprise automation platform with JWT auth, RBAC, Prisma, PostgreSQL, Redis, React, Vite, and Tailwind CSS.",
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "lint": "npm run lint -w backend && npm run lint -w frontend",
+    "setup": "npm install && npm run prisma:generate -w backend",
+    "db:migrate": "npm run prisma:migrate -w backend",
+    "db:seed": "npm run prisma:seed -w backend"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
